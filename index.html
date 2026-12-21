@@ -147,6 +147,8 @@ h2 { font-size: clamp(32px, 3.8vw, 52px); line-height: 1.09; font-weight: 600; l
 .plans tbody tr:last-child :is(th, td) { border-bottom: 0; }
 .plans .tick { display: inline-block; width: 15px; height: 9px; border: solid var(--ink); border-width: 0 0 1.7px 1.7px; transform: rotate(-45deg) translate(1px, -2px); }
 .plans .dash { display: inline-block; width: 14px; height: 1.6px; background: #c7c7cc; vertical-align: 5px; }
+.plans.vs td { width: 168px; }
+.plans.vs thead th + th { color: var(--ink); }
 
 /* Setting it up */
 .steps { counter-reset: step; margin-top: clamp(32px, 4vw, 52px); display: grid; gap: 28px; }
@@ -233,6 +235,7 @@ h2 { font-size: clamp(32px, 3.8vw, 52px); line-height: 1.09; font-weight: 600; l
   .steps li { grid-template-columns: 34px 1fr; }
   .plans th, .plans td { padding: 15px 8px; }
   .plans td { width: 74px; font-size: 14px; }
+  .plans.vs td { width: 86px; font-size: 13px; }
   .plans tbody th { font-size: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -360,6 +363,60 @@ h2 { font-size: clamp(32px, 3.8vw, 52px); line-height: 1.09; font-weight: 600; l
         <div><p>Premium takes the ads out, including the one before a break, and lets you switch each feed on or off as you like.</p></div>
       </div>
     </div>
+  </section>
+
+  <section class="band in" id="builtin">
+    <h2>Android already has Digital Wellbeing.</h2>
+    <p class="lead">It is good at whole apps, and it is already on your phone. Block Scroll is for the part inside them, so the two sit together rather than replacing each other.</p>
+    <table class="plans vs">
+      <caption class="sr">Block Scroll compared with Android's built-in Digital Wellbeing</caption>
+      <thead>
+        <tr><th scope="col"><span class="sr">What it does</span></th><th scope="col">Block Scroll</th><th scope="col">Digital Wellbeing</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Closes the feed and leaves the rest of the app working</th>
+          <td><span class="sr">Yes</span><i class="tick" aria-hidden="true"></i></td>
+          <td>Whole apps only</td>
+        </tr>
+        <tr>
+          <th scope="row">Closes a whole app</th>
+          <td><span class="sr">Yes</span><i class="tick" aria-hidden="true"></i></td>
+          <td><span class="sr">Yes</span><i class="tick" aria-hidden="true"></i></td>
+        </tr>
+        <tr>
+          <th scope="row">Stops a website opening at all</th>
+          <td><span class="sr">Yes</span><i class="tick" aria-hidden="true"></i></td>
+          <td>A daily timer, in Chrome</td>
+        </tr>
+        <tr>
+          <th scope="row">Blocks adult sites as a group</th>
+          <td><span class="sr">Yes</span><i class="tick" aria-hidden="true"></i></td>
+          <td><span class="sr">No</span><i class="dash" aria-hidden="true"></i></td>
+        </tr>
+        <tr>
+          <th scope="row">Counts the time short videos took</th>
+          <td><span class="sr">Yes</span><i class="tick" aria-hidden="true"></i></td>
+          <td>Per app, not per feed</td>
+        </tr>
+        <tr>
+          <th scope="row">A password over the settings</th>
+          <td><span class="sr">Yes</span><i class="tick" aria-hidden="true"></i></td>
+          <td>A PIN, for app timers</td>
+        </tr>
+        <tr>
+          <th scope="row">Bedtime mode, greyscale and a wind-down schedule</th>
+          <td><span class="sr">No</span><i class="dash" aria-hidden="true"></i></td>
+          <td><span class="sr">Yes</span><i class="tick" aria-hidden="true"></i></td>
+        </tr>
+        <tr>
+          <th scope="row">Price</th>
+          <td>Free, or one payment</td>
+          <td>Part of Android</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="note">Digital Wellbeing's side was read from <a class="ul" href="https://support.google.com/android/answer/9346420">Google's own help page</a> in December 2026, and what it does varies by phone. It changes, so read Google's page rather than ours before you decide. Block Scroll's own Premium rows are listed in full below.</p>
   </section>
 
   <section class="band in" id="price">
