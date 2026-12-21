@@ -72,3 +72,10 @@ stop.
 Check https, `www`, an address that doesn't exist, `/robots.txt` and `/sitemap.xml`, then run
 Google's Rich Results Test on the home page and confirm it still shows no rating and Android
 only.
+
+## The week plan
+
+`/block-scroll-week.pdf` is the one-page plan offered on the home page. It is drawn by
+`tools/make-week-sheet.py`, which also writes the preview images in `img/week-sheet*.webp`.
+See `tools/README.md` to change its wording. The page states the file size, so check it still
+matches after a rebuild.
