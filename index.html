@@ -148,14 +148,14 @@ h2 { font-size: clamp(32px, 3.8vw, 52px); line-height: 1.09; font-weight: 600; l
 .card :focus-visible { outline-color: #fff; outline-offset: 0; border-radius: 10px; }
 .flick { display: flex; align-items: center; gap: 13px; width: 100%; min-height: 46px; text-align: left; }
 .flick > span { flex: 1; }
-.flick > b { flex: none; position: relative; width: 48px; height: 29px; border-radius: 99px; background: #3b3b3d; box-shadow: inset 0 0 0 1.5px #8a8a8d; transition: background-color .2s, box-shadow .2s; }
-.flick > b::after { content: ""; position: absolute; left: 3.5px; top: 3.5px; width: 22px; height: 22px; border-radius: 50%; background: #ddd; transform: scale(.7); transition: transform .2s; }
-.flick[aria-checked="true"] > b { background: #ff0100; box-shadow: inset 0 0 0 1.5px #ff0100; }
-.flick[aria-checked="true"] > b::after { transform: translateX(19px); }
+.flick > b { flex: none; position: relative; width: 48px; height: 29px; border-radius: 99px; background: #3b3b3d; box-shadow: inset 0 0 0 1.5px #8a8a8d; transition: background-color .3s, box-shadow .3s; }
+.flick > b::after { content: ""; position: absolute; left: 3.5px; top: 3.5px; width: 22px; height: 22px; border-radius: 50%; background: #ddd; transform: scale(.7); transition: transform .3s cubic-bezier(.3,0,.2,1); }
+.flick[aria-checked="true"]:not(.wait) > b { background: #ff0100; box-shadow: inset 0 0 0 1.5px #ff0100; }
+.flick[aria-checked="true"]:not(.wait) > b::after { transform: translateX(19px); }
 .glyph { flex: none; width: 34px; height: 34px; background: url("/img/glyphs.webp") calc(var(--n) * 12.5%) 0 / 900% 100%; }
 .logo { flex: none; width: 36px; height: 36px; background: url("/img/apps.webp") calc(var(--n) * 50%) 0 / 300% 100%; }
 
-/* What it closes, beside the switches that decide it */
+/* What it closes, beside the switches in the app. A line through a name would read as "not included". */
 .split { display: grid; grid-template: "goes card" auto "more card" 1fr / minmax(0, 1fr) 372px; gap: 16px clamp(24px, 4vw, 56px); align-items: start; margin-top: clamp(32px, 4vw, 52px); }
 .split > aside { grid-area: card; }
 .split > aside > p { margin: 14px 8px 0; font-size: 14px; color: var(--grey); text-align: center; }
@@ -164,11 +164,8 @@ h2 { font-size: clamp(32px, 3.8vw, 52px); line-height: 1.09; font-weight: 600; l
 .pile .tag { display: block; margin-top: 4px; font-size: 14px; color: var(--grey); }
 .pile > p { color: var(--grey); margin-top: 16px; font-size: 15px; }
 .chips { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 16px; }
-.chips li { position: relative; padding: 9px 16px; border-radius: 99px; background: #fff; font-weight: 500; line-height: 1.35; transition: color .3s; }
-/* Two things draw the line: the switch sets transform, and the scroll bar sets scale. */
-.chips li[data-feed]::after { content: ""; position: absolute; left: 11px; right: 11px; top: calc(50% - 1px); height: 2px; border-radius: 2px; background: #ff0100; transform: scaleX(0); transform-origin: 0 0; transition: transform .35s cubic-bezier(.3,0,.2,1); }
-.chips li.shut { color: var(--grey); }
-.chips li.shut::after { transform: none; }
+.chips li { display: inline-flex; align-items: baseline; gap: 10px; padding: 9px 16px 9px 14px; border-radius: 99px; background: #fff; font-weight: 500; line-height: 1.35; }
+.chips li::before { content: ""; flex: none; width: 12px; height: 7px; border: solid #ff0100; border-width: 0 0 2px 2px; transform: rotate(-45deg) translate(2px, -2px); }
 
 /* The break you set yourself, with the words beside it */
 .beside { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: center; margin-top: var(--gap); }
@@ -190,6 +187,7 @@ h2 { font-size: clamp(32px, 3.8vw, 52px); line-height: 1.09; font-weight: 600; l
 .reel > span { display: block; padding-top: 44px; transform: translateY(calc(var(--at, 0) * -44px)); }
 .reel[role] > span { transition: transform .22s cubic-bezier(.2,.7,.2,1); }
 .reel.held > span { transition: none; }
+.reel.roll > span { transition: transform 1.3s cubic-bezier(.2,.8,.2,1); }
 .reel i { display: block; font-style: normal; }
 .startstop { display: flex; align-items: center; justify-content: center; gap: 9px; width: 122px; height: 50px; margin-left: auto; border: 2px solid #2e2e30; border-radius: 9px 9px 24px 9px; color: #fff; font-size: 15px; font-weight: 600; }
 .startstop:hover { border-color: #58585b; }
@@ -315,27 +313,36 @@ h2 { font-size: clamp(32px, 3.8vw, 52px); line-height: 1.09; font-weight: 600; l
 .foot p { margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--grey); }
 
 /* ---- Motion ----
-   The phone at the top floats, and the line through each feed, the rules and the setting being
-   switched on follow the scroll bar. Everything else waits to be asked. Where a browser can't do
-   that, or motion is turned off, everything is simply there. */
+   The phone at the top floats. Everything below it arrives once, as you reach it, and then stays:
+   the script marks each part "way" and adds "seen" when it comes on screen. Without the script, or
+   with motion turned off, nothing is marked and everything is simply there. */
 @media (prefers-reduced-motion: no-preference) {
   .hero .phone { animation: float 6.4s ease-in-out infinite alternate; }
   .lit span { animation: ink .8s cubic-bezier(.3,0,.3,1) both; animation-delay: calc(60ms + var(--i) * 60ms); }
-  @supports (animation-timeline: view()) {
-    main h2 { animation-name: wake; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: view(); animation-range: entry min(5vh, 50px) entry min(25vh, 250px); }
-    .rows > div { view-timeline: --here block; }
-    .rows > div::before { animation-name: draw; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --here; animation-range: entry 0px entry min(26vh, 260px); }
-    .chips li[data-feed] { view-timeline: --chip block; }
-    .chips li[data-feed]::after { animation-name: strike; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --chip; animation-range: entry calc(12vh + var(--i) * 3vh) entry calc(38vh + var(--i) * 3vh); }
-    .flip img + img { animation-name: turn; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: view(); animation-range: contain 22% contain 36%; }
-  }
+}
+@media screen {
+  .way { --ease: cubic-bezier(.2,.7,.2,1); }
+  .way:not(.seen) { opacity: 0; }
+  .way.seen { animation: rise .8s var(--ease) var(--late, 0ms) backwards; }
+  .plans .way.seen { animation: fade .6s ease var(--late, 0ms) backwards; }
+  .chips .way.seen, .last img.seen { animation: pop .55s cubic-bezier(.3,1.4,.5,1) var(--late, 0ms) backwards; }
+  .sheet.seen { animation: lay 1s var(--ease) var(--late, 0ms) backwards; }
+  .chips .seen::before, .plans .seen .tick { animation: tick .45s ease-out calc(var(--late, 0ms) + 260ms) backwards; }
+  .rows .seen::before { animation: draw 1s var(--ease) var(--late, 0ms) backwards; }
+  .steps .seen .phone { animation: lift 1.1s var(--ease) var(--late, 0ms) backwards; }
+  .steps .seen .flip img + img { animation: fade .5s ease calc(var(--late, 0ms) + 1.2s) backwards; }
+  .bento .seen .spent u::before { animation: draw 1.1s var(--ease) calc(var(--late, 0ms) + 350ms) backwards; }
+  .bento .seen .dots i { animation: pop .3s ease-out calc(var(--late, 0ms) + 450ms + var(--n) * 130ms) backwards; }
 }
 @keyframes ink { from { color: #909096; } }
-@keyframes wake { from { opacity: .55; } }
-@keyframes draw { from { transform: scaleX(0); } }
-@keyframes strike { from { scale: 0 1; } }
-@keyframes turn { from { opacity: 0; } }
 @keyframes float { from { translate: 0 0; } to { translate: 0 -2.4%; } }
+@keyframes rise { from { opacity: 0; translate: 0 36px; } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes pop { from { opacity: 0; scale: .7; } }
+@keyframes lay { from { opacity: 0; translate: 0 48px; rotate: -5deg; } }
+@keyframes lift { from { translate: 0 90px; } }
+@keyframes draw { from { transform: scaleX(0); } }
+@keyframes tick { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 
 @media (max-width: 860px) {
   .nav .wide { display: none; }
@@ -419,10 +426,10 @@ h2 { font-size: clamp(32px, 3.8vw, 52px); line-height: 1.09; font-weight: 600; l
         <h3>Free</h3>
         <span class="tag">No account, nothing to cancel</span>
         <ul class="chips">
-          <li class="shut" data-feed="0" style="--i:0">Instagram Reels</li>
-          <li class="shut" data-feed="1" style="--i:1">YouTube Shorts</li>
-          <li class="shut" data-feed="2" style="--i:2">TikTok</li>
-          <li class="shut" data-feed="3" style="--i:3">Snapchat Spotlight</li>
+          <li>Instagram Reels</li>
+          <li>YouTube Shorts</li>
+          <li>TikTok</li>
+          <li>Snapchat Spotlight</li>
         </ul>
         <p>And two whole apps and three websites of your choosing.</p>
       </div>
@@ -434,11 +441,11 @@ h2 { font-size: clamp(32px, 3.8vw, 52px); line-height: 1.09; font-weight: 600; l
           <button class="flick" type="button" role="switch" aria-checked="true"><i class="glyph" style="--n:1"></i><span>YouTube</span><b></b></button>
           <button class="flick" type="button" role="switch" aria-checked="true"><i class="glyph" style="--n:2"></i><span>TikTok</span><b></b></button>
           <button class="flick" type="button" role="switch" aria-checked="true"><i class="glyph" style="--n:3"></i><span>Snapchat Spotlight</span><b></b></button>
-          <button class="flick" type="button" role="switch" aria-checked="false"><i class="glyph" style="--n:3"></i><span>Snapchat Discover</span><b></b></button>
-          <button class="flick" type="button" role="switch" aria-checked="false"><i class="glyph" style="--n:4"></i><span>Facebook</span><b></b></button>
-          <button class="flick" type="button" role="switch" aria-checked="false"><i class="glyph" style="--n:5"></i><span>LinkedIn</span><b></b></button>
-          <button class="flick" type="button" role="switch" aria-checked="false"><i class="glyph" style="--n:6"></i><span>Twitter</span><b></b></button>
-          <button class="flick" type="button" role="switch" aria-checked="false"><i class="glyph" style="--n:7"></i><span>Browser</span><b></b></button>
+          <button class="flick" type="button" role="switch" aria-checked="true"><i class="glyph" style="--n:3"></i><span>Snapchat Discover</span><b></b></button>
+          <button class="flick" type="button" role="switch" aria-checked="true"><i class="glyph" style="--n:4"></i><span>Facebook</span><b></b></button>
+          <button class="flick" type="button" role="switch" aria-checked="true"><i class="glyph" style="--n:5"></i><span>LinkedIn</span><b></b></button>
+          <button class="flick" type="button" role="switch" aria-checked="true"><i class="glyph" style="--n:6"></i><span>Twitter</span><b></b></button>
+          <button class="flick" type="button" role="switch" aria-checked="true"><i class="glyph" style="--n:7"></i><span>Browser</span><b></b></button>
         </div>
         <p>Try a switch. Choosing feeds one by one is part of Premium.</p>
       </aside>
@@ -446,11 +453,11 @@ h2 { font-size: clamp(32px, 3.8vw, 52px); line-height: 1.09; font-weight: 600; l
         <h3>Added by Premium</h3>
         <span class="tag">One payment through Google Play</span>
         <ul class="chips">
-          <li data-feed="4" style="--i:0">Snapchat Discover</li>
-          <li data-feed="5" style="--i:1">Facebook Reels</li>
-          <li data-feed="6" style="--i:2">LinkedIn</li>
-          <li data-feed="7" style="--i:3">X</li>
-          <li data-feed="8" style="--i:4">Short videos in your phone's browser</li>
+          <li>Snapchat Discover</li>
+          <li>Facebook Reels</li>
+          <li>LinkedIn</li>
+          <li>X</li>
+          <li>Short videos in your phone's browser</li>
         </ul>
         <p>And the App Blocker, Site Blocker, adult site blocker, Habit Tracker and parental lock below, with no ads and no limits.</p>
       </div>
@@ -542,7 +549,7 @@ h2 { font-size: clamp(32px, 3.8vw, 52px); line-height: 1.09; font-weight: 600; l
             <p class="top"><svg viewBox="0 0 52 51"><path d="M13.75 23v-8.889a11 11.111 0 0 1 22 0V23M40.306 23H9.194c-2.454 0-4.444 2.035-4.444 4.545v15.91C4.75 45.965 6.74 48 9.194 48h31.112c2.454 0 4.444-2.035 4.444-4.546V27.545c0-2.51-1.99-4.545-4.444-4.545Z"/></svg>Unlock App</p>
             <hr>
             <p>Enter your password to continue</p>
-            <p class="dots"><i></i><i></i><i></i><i></i><i></i><i></i></p>
+            <p class="dots"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i></p>
             <p class="enter">Enter</p>
           </div>
         </figure>
@@ -896,12 +903,12 @@ h2 { font-size: clamp(32px, 3.8vw, 52px); line-height: 1.09; font-weight: 600; l
     find(".screen", phone).addEventListener("click", press);
   })();
 
-  /* Every switch turns; the ones in the list of feeds also cross out what they close. */
-  function flick(b) { var on = b.getAttribute("aria-checked") !== "true"; b.setAttribute("aria-checked", String(on)); return on; }
-  each("[data-feeds] .flick", null, function (b, n) {
-    b.addEventListener("click", function () { find('[data-feed="' + n + '"]').classList.toggle("shut", flick(b)); });
-  });
-  each(".bento .flick", null, function (b) { b.addEventListener("click", function () { flick(b); }); });
+  /* Every switch turns. One still waiting to be reached looks off, so the first press turns it on. */
+  function flick(b) {
+    if (b.classList.contains("wait")) return b.classList.remove("wait");
+    b.setAttribute("aria-checked", String(b.getAttribute("aria-checked") !== "true"));
+  }
+  each("main .flick", null, function (b) { b.addEventListener("click", function () { flick(b); }); });
 
   /* The break you set yourself. */
   (function () {
@@ -1006,6 +1013,29 @@ h2 { font-size: clamp(32px, 3.8vw, 52px); line-height: 1.09; font-weight: 600; l
         });
       });
     });
+  })();
+
+  /* Each part arrives once, as you reach it. Parts that come on screen together follow one another. */
+  if (!calm && "IntersectionObserver" in window) (function () {
+    function watch(line, gap, arrive) {
+      var eye = new IntersectionObserver(function (all) {
+        all.filter(function (e) { return e.isIntersecting || e.boundingClientRect.bottom < 0; }).forEach(function (e, n) {
+          eye.unobserve(e.target); arrive(e.target, Math.min(n, 8) * gap);
+        });
+      }, { rootMargin: "0px 0px -" + line + "%" });
+      return eye;
+    }
+    var parts = watch(8, 80, function (el, late) { el.style.setProperty("--late", late + "ms"); el.classList.add("seen"); }),
+        switches = watch(14, 130, function (b, late) { setTimeout(function () { b.classList.remove("wait"); }, late); }),
+        wheel = watch(22, 0, function (reel) {
+          if (reel.style.getPropertyValue("--at") === "1") reel.style.setProperty("--at", reel.getAttribute("aria-valuenow"));
+          setTimeout(function () { reel.classList.remove("roll"); }, 1300);
+        }), reel = find("[data-clock] [role=slider]");
+    each("main h2, .band > .lead, .tell p, .pile, .chips li, .split > aside, .beside > figure, .bento > li, .plans tr, .rows > div, .steps li, .sheet, .grab > div, .words figure, .ask details, .note, .last img, .last .lead, .last .acts, .last small", null, function (el) {
+      el.classList.add("way"); parts.observe(el);
+    });
+    each('main .flick[aria-checked="true"]', null, function (b) { b.classList.add("wait"); switches.observe(b); });
+    reel.style.setProperty("--at", 1); reel.classList.add("roll"); wheel.observe(reel);
   })();
 })();
 </script>

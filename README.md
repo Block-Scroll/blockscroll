@@ -57,9 +57,12 @@ are written down.
   of them.
 - **Real reviews only**, word for word, with the names people posted publicly and no email
   addresses.
-- **Little moves by itself.** Only the phone at the top floats. Everything else follows the
-  scroll bar or waits to be pressed, and all of it stops for anyone who has asked their system to
-  reduce motion.
+- **No line through a feature.** The feeds are listed with a tick. They used to be crossed out in
+  red to show them closing, and it read as "not included".
+- **Movement follows the reader.** The phone at the top floats; everything below it arrives once,
+  as it is reached, and the switches turn on one after another. Each part always finishes and then
+  stays put, so nobody sees it half done. The script marks what will move, so without the script,
+  or for anyone who has asked their system to reduce motion, the whole page is simply there.
 - **No keywords meta tag.** Search engines ignore it.
 
 ## Links that must keep working
