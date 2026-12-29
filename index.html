@@ -155,8 +155,8 @@ h2 { font-size: clamp(32px, 3.8vw, 52px); line-height: 1.09; font-weight: 600; l
 .glyph { flex: none; width: 34px; height: 34px; background: url("/img/glyphs.webp") calc(var(--n) * 12.5%) 0 / 900% 100%; }
 .logo { flex: none; width: 36px; height: 36px; background: url("/img/apps.webp") calc(var(--n) * 50%) 0 / 300% 100%; }
 
-/* What stays and what goes, beside the switches that decide it */
-.split { display: grid; grid-template: "stay card" auto "goes card" auto "more card" 1fr / minmax(0, 1fr) 372px; gap: 16px clamp(24px, 4vw, 56px); align-items: start; margin-top: clamp(32px, 4vw, 52px); }
+/* What it closes, beside the switches that decide it */
+.split { display: grid; grid-template: "goes card" auto "more card" 1fr / minmax(0, 1fr) 372px; gap: 16px clamp(24px, 4vw, 56px); align-items: start; margin-top: clamp(32px, 4vw, 52px); }
 .split > aside { grid-area: card; }
 .split > aside > p { margin: 14px 8px 0; font-size: 14px; color: var(--grey); text-align: center; }
 .pile { background: var(--tile); border-radius: var(--round); padding: clamp(22px, 2.4vw, 32px); }
@@ -165,7 +165,6 @@ h2 { font-size: clamp(32px, 3.8vw, 52px); line-height: 1.09; font-weight: 600; l
 .pile > p { color: var(--grey); margin-top: 16px; font-size: 15px; }
 .chips { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 16px; }
 .chips li { position: relative; padding: 9px 16px; border-radius: 99px; background: #fff; font-weight: 500; line-height: 1.35; transition: color .3s; }
-.keep li::before { content: ""; display: inline-block; width: 13px; height: 7px; margin-right: 10px; border: solid var(--ink); border-width: 0 0 1.7px 1.7px; transform: rotate(-45deg) translate(1px, -3px); }
 /* Two things draw the line: the switch sets transform, and the scroll bar sets scale. */
 .chips li[data-feed]::after { content: ""; position: absolute; left: 11px; right: 11px; top: calc(50% - 1px); height: 2px; border-radius: 2px; background: #ff0100; transform: scaleX(0); transform-origin: 0 0; transition: transform .35s cubic-bezier(.3,0,.2,1); }
 .chips li.shut { color: var(--grey); }
@@ -344,7 +343,7 @@ h2 { font-size: clamp(32px, 3.8vw, 52px); line-height: 1.09; font-weight: 600; l
   .grab { justify-items: start; gap: 32px; }
   .sheet { width: min(300px, 70vw); }
   .beside { gap: 30px; }
-  .split { grid-template: "stay" "goes" "card" "more" / minmax(0, 1fr); }
+  .split { grid-template: "goes" "card" "more" / minmax(0, 1fr); }
   .split > aside { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; padding-block: 10px 14px; }
   .steps { gap: 40px; }
   .steps figure { height: 300px; }
@@ -416,16 +415,8 @@ h2 { font-size: clamp(32px, 3.8vw, 52px); line-height: 1.09; font-weight: 600; l
     <h2>The parts it closes.</h2>
     <p class="lead">Block Scroll is an Android app that closes the endless feed when it opens and leaves the rest of the app alone. Your messages, your posts and the video you went looking for stay where they were.</p>
     <div class="split">
-      <div class="pile" style="grid-area: stay">
-        <h3>What stays</h3>
-        <ul class="chips keep">
-          <li>Your messages</li>
-          <li>Posts from people you follow</li>
-          <li>Videos you searched for</li>
-        </ul>
-      </div>
       <div class="pile" style="grid-area: goes">
-        <h3>What goes, free</h3>
+        <h3>Free</h3>
         <span class="tag">No account, nothing to cancel</span>
         <ul class="chips">
           <li class="shut" data-feed="0" style="--i:0">Instagram Reels</li>
