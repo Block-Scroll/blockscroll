@@ -24,14 +24,15 @@ python -m http.server 8000
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The whole page: text, styles and the one small script, in a single file |
+| `index.html` | The whole page: text, styles and the script, in a single file |
 | `404.html` | Shown for an address that doesn't exist |
 | `robots.txt` | Lets every crawler in and points at the sitemap |
 | `sitemap.xml` | The one address, `https://blockscroll.app/` (no `www`) |
 | `CNAME` | The custom domain. Deleting it takes the site off blockscroll.app |
 | `icon.png`, `apple-touch-icon.png` | The app icon, for tabs and home screens |
 | `share.jpg` | The 1200×630 picture used when the link is shared |
-| `img/*.webp` | Real screens from the app, at two sizes each |
+| `img/*.webp` | Real screens from the app, at two or three sizes each, and the small icons cut from it |
+| `img/play-qr.svg` | The code a laptop shows so a phone can open Google Play |
 | `fonts/inter-latin.woff2` | Inter, served from this site rather than from Google |
 
 ## Rules this page keeps
@@ -47,10 +48,17 @@ are written down.
   arktechplugins.com. The two sites link to each other; neither replaces the other.
 - **Gentle wording.** "A little less", not "quit" or "defeat". Nothing is called powerful, and
   the Accessibility setting is explained plainly and never described as reading the screen.
-- **Real pictures only** — screens from the app itself, never illustrations.
+- **Real pictures only** — screens from the app itself, never illustrations. The black cards are
+  small pieces of the app rebuilt in HTML so their switches work; they keep the app's own wording
+  and colours (`#ff0100` on black). Copy only screens that exist, and never make up a number: the
+  minutes in the Habit Tracker card are from a recording of the app.
+- **The first screen is one screen.** Headline, one line, the Google Play button, the phone and
+  "Take five minutes" all fit without scrolling, from 360×640 up. Check that after changing any
+  of them.
 - **Real reviews only**, word for word, with the names people posted publicly and no email
   addresses.
-- **Motion follows the scroll bar** and stops entirely for anyone who has asked their system to
+- **Little moves by itself.** Only the phone at the top floats. Everything else follows the
+  scroll bar or waits to be pressed, and all of it stops for anyone who has asked their system to
   reduce motion.
 - **No keywords meta tag.** Search engines ignore it.
 
